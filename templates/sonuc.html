@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sonuçlar</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #0f0f0f 0%, #1a1a2e 25%, #16213e 50%, #1a1a2e 75%, #0f0f0f 100%);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+            color: #e0e0e0;
+            min-height: 100vh;
+            padding: 2rem 0;
+            overflow-x: hidden;
+            word-wrap: break-word;
+        }
+        
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .card-custom {
+            background: linear-gradient(145deg, #1e1e2e, #2a2a3e);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 1rem;
+            padding: 2rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(10px);
+        }
+
+        .title {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 0;
+        }
+
+        .result-card {
+            background: linear-gradient(145deg, #1e1e2e, #2a2a3e);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-left: 4px solid #667eea;
+            border-radius: 0.75rem;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .result-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.3);
+        }
+
+        .profile-picture {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid #667eea;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-gradient, .btn-info-custom, .btn-secondary-custom {
+            background: linear-gradient(135deg, #2a2a3e, #1a1a2e);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: #e0e0e0;
+            font-weight: 600;
+            padding: 0.6rem 1.2rem;
+            border-radius: 0.5rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            margin: 0.25rem;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-gradient:hover, .btn-info-custom:hover, .btn-secondary-custom:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5);
+            background: linear-gradient(135deg, #1a1a2e, #2a2a3e);
+            border-color: rgba(255, 255, 255, 0.2);
+            color: #fff;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            body {
+                padding: 1rem 0;
+            }
+            
+            .title {
+                font-size: 1.3rem;
+            }
+            
+            .card-custom {
+                padding: 1.5rem;
+            }
+            
+            .result-card {
+                padding: 1rem;
+            }
+            
+            .profile-picture {
+                width: 50px;
+                height: 50px;
+                border-width: 2px;
+            }
+            
+            .btn-gradient,
+            .btn-info-custom,
+            .btn-secondary-custom {
+                width: 100%;
+                margin: 0.25rem 0;
+                padding: 0.5rem 1rem;
+                font-size: 0.85rem;
+            }
+            
+            .d-flex.flex-wrap {
+                flex-direction: column;
+            }
+            
+            .result-card h5 {
+                font-size: 1rem;
+            }
+            
+            .result-card small {
+                font-size: 0.8rem;
+            }
+            
+            .col-md-2,
+            .col-md-7,
+            .col-md-3 {
+                text-align: center !important;
+                margin-bottom: 1rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .title {
+                font-size: 1.1rem;
+            }
+            
+            .card-custom {
+                padding: 1rem;
+            }
+            
+            .result-card {
+                padding: 0.75rem;
+            }
+            
+            .profile-picture {
+                width: 40px;
+                height: 40px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container py-4">
+        <!-- Header -->
+        <div class="card-custom">
+            <h1 class="title text-center">
+                <i class="fas fa-calendar-alt"></i> {{ date_str }} Tarihine Ait Paylaşımlar
+            </h1>
+            <div class="d-flex flex-wrap justify-content-center mt-3">
+                <a href="https://kontrol.pythonanywhere.com/" class="btn-info-custom">
+                    <i class="fas fa-comment"></i> Yorum Kontrol
+                </a>
+                <a href="https://begeni.pythonanywhere.com/" class="btn-info-custom">
+                    <i class="fas fa-heart"></i> Beğeni Kontrol
+                </a>
+                <a href="/" class="btn-gradient">
+                    <i class="fas fa-arrow-left"></i> Başka Grup Seç
+                </a>
+                <button class="btn-secondary-custom" onclick="copyUsernames()">
+                    <i class="fas fa-copy"></i> Kullanıcı Adlarını Kopyala
+                </button>
+            </div>
+        </div>
+
+        <!-- Results -->
+        {% if results %}
+            {% for result in results %}
+            <div class="result-card">
+                <div class="row align-items-center">
+                    <div class="col-md-2 text-center mb-3 mb-md-0">
+                        <img src="{{ url_for('profile_picture', url=result.profile_picture) }}" 
+                             alt="Profile" 
+                             class="profile-picture"
+                             onerror="this.style.display='none'">
+                    </div>
+                    <div class="col-md-7 mb-3 mb-md-0">
+                        <h5 class="mb-2" style="color: #fff;">
+                            <i class="fas fa-user-circle"></i> Post Sahibi: 
+                            {% if result.username != 'empty' %}
+                                @{{ result.username }}
+                            {% elif result.sender_username != 'empty' %}
+                                @{{ result.sender_username }}
+                            {% else %}
+                                @bilinmiyor
+                            {% endif %}
+                        </h5>
+                        {% if result.sender_info %}
+                        <small style="color: #b0b0b0;">
+                            <i class="fas fa-share"></i> <strong>Kim Paylaştı:</strong> {{ result.sender_info }}
+                        </small>
+                        <br>
+                        {% endif %}
+                        <small style="color: #b0b0b0;">
+                            <i class="fas fa-clock"></i> <strong>Paylaşım Saati:</strong> {{ result.item_date.strftime('%Y-%m-%d %H:%M:%S') }}
+                        </small>
+                    </div>
+                    <div class="col-md-3 text-md-end">
+                        <a href="https://www.instagram.com/p/{{ result.short_code }}" 
+                           target="_blank" 
+                           class="btn-gradient">
+                            <i class="fas fa-external-link-alt"></i> Paylaşımı Gör
+                        </a>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        {% else %}
+            <div class="card-custom text-center">
+                <i class="fas fa-inbox" style="font-size: 3rem; color: #666; margin-bottom: 1rem;"></i>
+                <p style="color: #999; font-size: 1.1rem;">Bu tarihte paylaşım bulunamadı.</p>
+                <a href="/" class="btn-gradient">
+                    <i class="fas fa-search"></i> Yeni Arama Yap
+                </a>
+            </div>
+        {% endif %}
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        function copyUsernames() {
+            // Paylaşımı yapan kişinin kullanıcı adını al (empty olanları hariç tut)
+            var usernames = [
+                {% for result in results %}
+                    {% if result.sender_username and result.sender_username != 'empty' %}
+                        '{{ result.sender_username }}'{% if not loop.last %}, {% endif %}
+                    {% endif %}
+                {% endfor %}
+            ].filter(Boolean); // Boş değerleri temizle
+            
+            if (usernames.length === 0) {
+                alert('⚠️ Geçerli kullanıcı bulunamadı!');
+                return;
+            }
+            
+            var textarea = document.createElement('textarea');
+            textarea.value = usernames.join('\n');
+            document.body.appendChild(textarea);
+            textarea.select();
+            document.execCommand('copy');
+            document.body.removeChild(textarea);
+            alert('✓ ' + usernames.length + ' kullanıcı adı kopyalandı!');
+        }
+    </script>
+</body>
+</html>

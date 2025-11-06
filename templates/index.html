@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grup Kullanıcı Adlarını Al</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #0f0f0f 0%, #1a1a2e 25%, #16213e 50%, #1a1a2e 75%, #0f0f0f 100%);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+            color: #e0e0e0;
+            min-height: 100vh;
+            padding: 2rem 0;
+            overflow-x: hidden;
+            word-wrap: break-word;
+        }
+        
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .card-custom {
+            background: linear-gradient(145deg, #1e1e2e, #2a2a3e);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 1rem;
+            padding: 2.5rem;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(10px);
+        }
+
+        .title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .subtitle {
+            font-size: 0.95rem;
+            text-align: center;
+            margin-bottom: 2rem;
+            color: #b0b0b0;
+        }
+
+        .form-control, .form-select {
+            background: rgba(30, 30, 46, 0.8);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            color: #e0e0e0;
+            padding: 0.75rem 1rem;
+            border-radius: 0.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-control:focus, .form-select:focus {
+            background: rgba(30, 30, 46, 0.95);
+            border-color: #667eea;
+            box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.25);
+            color: #fff;
+        }
+
+        .form-label {
+            color: #b0b0b0;
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+        }
+
+        .btn-gradient {
+            background: linear-gradient(135deg, #2a2a3e, #1a1a2e);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: #e0e0e0;
+            font-weight: 600;
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.5rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .btn-gradient:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5);
+            background: linear-gradient(135deg, #1a1a2e, #2a2a3e);
+            border-color: rgba(255, 255, 255, 0.2);
+            color: #fff;
+        }
+        
+        .btn-admin {
+            background: linear-gradient(135deg, #2a2a3e, #1a1a2e);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: #e0e0e0;
+            font-weight: 600;
+            padding: 0.6rem 1.2rem;
+            border-radius: 0.5rem;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+        
+        .btn-admin:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5);
+            background: linear-gradient(135deg, #1a1a2e, #2a2a3e);
+            border-color: rgba(255, 255, 255, 0.2);
+            color: #fff;
+        }
+
+        .date-shortcuts {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            margin-top: 0.5rem;
+        }
+
+        .btn-date-shortcut {
+            background: linear-gradient(135deg, #2a2a3e, #1a1a2e);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: #b0b0b0;
+            font-weight: 500;
+            font-size: 0.85rem;
+            padding: 0.4rem 0.8rem;
+            border-radius: 0.4rem;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .btn-date-shortcut:hover {
+            background: linear-gradient(135deg, #1a1a2e, #2a2a3e);
+            border-color: rgba(255, 255, 255, 0.2);
+            color: #fff;
+            transform: translateY(-1px);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            body {
+                padding: 1rem 0;
+            }
+            
+            .title {
+                font-size: 1.4rem;
+            }
+            
+            .subtitle {
+                font-size: 0.85rem;
+            }
+            
+            .card-custom {
+                padding: 1.5rem;
+            }
+            
+            .btn-gradient,
+            .btn-admin {
+                padding: 0.6rem 1rem;
+                font-size: 0.9rem;
+                width: 100%;
+                margin: 0.25rem 0;
+            }
+            
+            .date-shortcuts {
+                flex-direction: column;
+            }
+            
+            .btn-date-shortcut {
+                width: 100%;
+                text-align: center;
+            }
+            
+            .d-flex.justify-content-between {
+                flex-direction: column;
+                gap: 1rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .title {
+                font-size: 1.2rem;
+            }
+            
+            .card-custom {
+                padding: 1rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container py-5">
+        <div class="row justify-content-center">
+            <div class="col-lg-6 col-md-8">
+                <div class="card-custom">
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <h2 class="title mb-0">Grup ve Tarih Seçin</h2>
+                        <a href="/admin" class="btn-admin">
+                            <i class="fas fa-lock"></i> Admin Panel
+                        </a>
+                    </div>
+                    <p class="subtitle">Hangi postları alacağınızı lütfen belirtin</p>
+
+                    <form action="/get_data" method="post">
+                        <div class="mb-3">
+                            <label for="group" class="form-label">
+                                <i class="fas fa-users"></i> Grup Seçiniz:
+                            </label>
+                            <select name="group" id="group" class="form-select">
+                                <option value="begeni1"><i class="fas fa-heart"></i> Beğeni Grubu 1 💙</option>
+                                <option value="begeni2"><i class="fas fa-heart"></i> Beğeni Grubu 2 😍</option>
+                                <option value="zirveyorum1"><i class="fas fa-comment"></i> Zirve yorum 1 Grubu💦</option>
+                                <option value="zirveyorum2"><i class="fas fa-comment"></i> Zirve yorum 2 Grubu💥</option>
+                            </select>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="max" class="form-label">
+                                <i class="fas fa-hashtag"></i> Maksimum kaç post?:
+                            </label>
+                            <input type="text" id="max" name="max" class="form-control" placeholder="Örn: 50">
+                            <div class="date-shortcuts">
+                                <button type="button" class="btn-date-shortcut" onclick="setMax('50')">
+                                    <i class="fas fa-list"></i> 50
+                                </button>
+                                <button type="button" class="btn-date-shortcut" onclick="setMax('60')">
+                                    <i class="fas fa-list"></i> 60
+                                </button>
+                                <button type="button" class="btn-date-shortcut" onclick="setMax('80')">
+                                    <i class="fas fa-list"></i> 80
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="date" class="form-label">
+                                <i class="fas fa-calendar"></i> Tarih:
+                            </label>
+                            <input type="date" id="date" name="date" required class="form-control">
+                            <div class="date-shortcuts">
+                                <button type="button" class="btn-date-shortcut" onclick="setDate(-2)">
+                                    <i class="fas fa-calendar-minus"></i> İki Gün Önce
+                                </button>
+                                <button type="button" class="btn-date-shortcut" onclick="setDate(-1)">
+                                    <i class="fas fa-calendar-day"></i> Dün
+                                </button>
+                                <button type="button" class="btn-date-shortcut" onclick="setDate(0)">
+                                    <i class="fas fa-calendar-check"></i> Bugün
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="time" class="form-label">
+                                <i class="fas fa-clock"></i> Saat:
+                            </label>
+                            <input type="time" id="time" name="time" required class="form-control">
+                            <div class="date-shortcuts">
+                                <button type="button" class="btn-date-shortcut" onclick="setTime('23:59')">
+                                    <i class="fas fa-clock"></i> 23:59
+                                </button>
+                                <button type="button" class="btn-date-shortcut" onclick="setTime('23:50')">
+                                    <i class="fas fa-clock"></i> 23:50
+                                </button>
+                                <button type="button" class="btn-date-shortcut" onclick="setTime('23:00')">
+                                    <i class="fas fa-clock"></i> 23:00
+                                </button>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn-gradient w-100">
+                            <i class="fas fa-play"></i> Başla
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        function setDate(daysOffset) {
+            const dateInput = document.getElementById('date');
+            const today = new Date();
+            today.setDate(today.getDate() + daysOffset);
+            const formattedDate = today.toISOString().split('T')[0];
+            dateInput.value = formattedDate;
+        }
+
+        function setTime(time) {
+            const timeInput = document.getElementById('time');
+            timeInput.value = time;
+        }
+
+        function setMax(max) {
+            const maxInput = document.getElementById('max');
+            maxInput.value = max;
+        }
+    </script>
+</body>
+
+</html>

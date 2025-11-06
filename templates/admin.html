@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Token Yönetim Paneli</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #0f0f0f 0%, #1a1a2e 25%, #16213e 50%, #1a1a2e 75%, #0f0f0f 100%);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+            color: #e0e0e0;
+            min-height: 100vh;
+            padding: 2rem 0;
+            overflow-x: hidden;
+            word-wrap: break-word;
+        }
+        
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .card-custom {
+            background: linear-gradient(145deg, #1e1e2e, #2a2a3e);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 1rem;
+            padding: 2rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(10px);
+        }
+
+        .title {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-size: 2rem;
+            font-weight: 700;
+        }
+
+        .stat-card {
+            background: linear-gradient(145deg, #252535, #2f2f45);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 0.75rem;
+            padding: 1.5rem;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .token-card {
+            background: linear-gradient(145deg, #1e1e2e, #2a2a3e);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-left: 4px solid #4CAF50;
+            border-radius: 0.75rem;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .token-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.3);
+        }
+
+        .token-card.inactive {
+            border-left-color: #666;
+            opacity: 0.7;
+        }
+
+        .token-card.invalid {
+            border-left-color: #f44336;
+        }
+
+        .badge-custom {
+            padding: 0.4rem 0.8rem;
+            border-radius: 0.5rem;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin: 0.2rem;
+        }
+
+        .badge-active,
+        .badge-inactive,
+        .badge-valid,
+        .badge-invalid {
+            background: linear-gradient(135deg, #2a2a3e, #1a1a2e);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: #b0b0b0;
+        }
+
+        .btn-gradient {
+            background: linear-gradient(135deg, #2a2a3e, #1a1a2e);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: #e0e0e0;
+            font-weight: 600;
+            padding: 0.6rem 1.2rem;
+            border-radius: 0.5rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            margin: 0.25rem;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-gradient:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5);
+            background: linear-gradient(135deg, #1a1a2e, #2a2a3e);
+            border-color: rgba(255, 255, 255, 0.2);
+            color: #fff;
+        }
+
+        .btn-warning-custom,
+        .btn-danger-custom,
+        .btn-secondary-custom,
+        .btn-home {
+            background: linear-gradient(135deg, #2a2a3e, #1a1a2e);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: #e0e0e0;
+            font-weight: 600;
+            padding: 0.6rem 1.2rem;
+            border-radius: 0.5rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            margin: 0.25rem;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-warning-custom:hover,
+        .btn-danger-custom:hover,
+        .btn-secondary-custom:hover,
+        .btn-home:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5);
+            background: linear-gradient(135deg, #1a1a2e, #2a2a3e);
+            border-color: rgba(255, 255, 255, 0.2);
+            color: #fff;
+        }
+
+        .modal-content {
+            background: linear-gradient(145deg, #1e1e2e, #2a2a3e);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: #e0e0e0;
+        }
+
+        .modal-header {
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .form-control, .form-select, textarea.form-control {
+            background: rgba(30, 30, 46, 0.8);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            color: #e0e0e0;
+        }
+
+        .form-control:focus, .form-select:focus, textarea.form-control:focus {
+            background: rgba(30, 30, 46, 0.95);
+            border-color: #667eea;
+            box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.25);
+            color: #fff;
+        }
+
+        .form-label {
+            color: #b0b0b0;
+            font-weight: 500;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .stat-card {
+                margin-bottom: 1rem;
+            }
+            
+            .token-card {
+                padding: 1rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 1rem 0;
+            }
+            
+            .title {
+                font-size: 1.4rem;
+                text-align: center;
+            }
+            
+            .card-custom {
+                padding: 1.5rem;
+            }
+            
+            .btn-gradient,
+            .btn-warning-custom,
+            .btn-danger-custom,
+            .btn-secondary-custom,
+            .btn-home {
+                width: 100%;
+                margin: 0.25rem 0;
+                font-size: 0.9rem;
+            }
+            
+            .d-flex.justify-content-between {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .stat-number {
+                font-size: 2rem;
+            }
+            
+            .badge-custom {
+                font-size: 0.75rem;
+                padding: 0.3rem 0.6rem;
+            }
+            
+            .token-card h5 {
+                font-size: 1rem;
+                word-break: break-all;
+            }
+            
+            .token-card small {
+                font-size: 0.8rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .title {
+                font-size: 1.2rem;
+            }
+            
+            .card-custom {
+                padding: 1rem;
+            }
+            
+            .stat-number {
+                font-size: 1.5rem;
+            }
+            
+            .token-card {
+                padding: 0.75rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container py-4">
+        <!-- Header -->
+        <div class="card-custom">
+            <div class="d-flex justify-content-between align-items-center flex-wrap">
+                <h1 class="title mb-0"><i class="fas fa-lock"></i> Token Yönetim Paneli</h1>
+                <div>
+                    <button class="btn-gradient" data-bs-toggle="modal" data-bs-target="#addModal">
+                        <i class="fas fa-plus-circle"></i> Otomatik Ekle
+                    </button>
+                    <button class="btn-warning-custom" data-bs-toggle="modal" data-bs-target="#manualModal">
+                        <i class="fas fa-edit"></i> Manuel Ekle
+                    </button>
+                    <a href="/" class="btn-home">
+                        <i class="fas fa-home"></i> Ana Sayfa
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Stats -->
+        <div class="row g-3 mb-4">
+            <div class="col-md-3 col-sm-6">
+                <div class="stat-card">
+                    <div class="stat-number">{{ accounts|length }}</div>
+                    <div style="color: #b0b0b0;">Toplam Hesap</div>
+                </div>
+            </div>
+            <div class="col-md-3 col-sm-6">
+                <div class="stat-card">
+                    <div class="stat-number" style="color: #4CAF50;">{{ active_count }}</div>
+                    <div style="color: #b0b0b0;">Aktif</div>
+                </div>
+            </div>
+            <div class="col-md-3 col-sm-6">
+                <div class="stat-card">
+                    <div class="stat-number" style="color: #2196F3;">{{ valid_count }}</div>
+                    <div style="color: #b0b0b0;">Geçerli</div>
+                </div>
+            </div>
+            <div class="col-md-3 col-sm-6">
+                <div class="stat-card">
+                    <div class="stat-number" style="color: #f44336;">{{ invalid_count }}</div>
+                    <div style="color: #b0b0b0;">Geçersiz</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Accounts List -->
+        <h2 class="mb-3" style="color: #e0e0e0;"><i class="fas fa-list"></i> Hesaplar</h2>
+        
+        {% if accounts %}
+            {% for account in accounts %}
+            <div class="token-card {% if not account.is_active %}inactive{% elif not account.is_valid %}invalid{% endif %}">
+                <div class="row align-items-center">
+                    <div class="col-lg-8 mb-3 mb-lg-0">
+                        <h5 class="mb-2" style="color: #fff;">
+                            <i class="fas fa-user"></i> @{{ account.username }}
+                            {% if account.is_active %}
+                                <span class="badge-custom badge-active"><i class="fas fa-check"></i> Aktif</span>
+                            {% else %}
+                                <span class="badge-custom badge-inactive"><i class="fas fa-circle"></i> Pasif</span>
+                            {% endif %}
+                            {% if account.is_valid %}
+                                <span class="badge-custom badge-valid"><i class="fas fa-check-circle"></i> Geçerli</span>
+                            {% else %}
+                                <span class="badge-custom badge-invalid"><i class="fas fa-times-circle"></i> Geçersiz</span>
+                            {% endif %}
+                        </h5>
+                        <small style="color: #999;">
+                            <div><i class="fas fa-hashtag"></i> <strong>ID:</strong> {{ account.id }}</div>
+                            <div><i class="fas fa-calendar-plus"></i> <strong>Giriş:</strong> {{ account.login_date }}</div>
+                            <div><i class="fas fa-clock"></i> <strong>Son Kontrol:</strong> {{ account.last_check }}</div>
+                            <div><i class="fas fa-mobile-alt"></i> <strong>Android ID:</strong> {{ account.android_id[:16] }}...</div>
+                            <div><i class="fas fa-key"></i> <strong>Token:</strong> {{ account.token[:50] if account.token else 'None' }}...</div>
+                        </small>
+                    </div>
+                    <div class="col-lg-4">
+                        <div class="d-flex flex-wrap justify-content-lg-end">
+                            <button onclick="editAccount({{ account.id }})" class="btn-warning-custom">
+                                <i class="fas fa-edit"></i> Düzenle
+                            </button>
+                            <button onclick="toggleActive({{ account.id }})" class="btn-warning-custom">
+                                {% if account.is_active %}
+                                    <i class="fas fa-pause"></i> Pasif Yap
+                                {% else %}
+                                    <i class="fas fa-play"></i> Aktif Yap
+                                {% endif %}
+                            </button>
+                            <button onclick="validateToken({{ account.id }})" class="btn-gradient">
+                                <i class="fas fa-search"></i> Kontrol
+                            </button>
+                            <button onclick="refreshToken({{ account.id }})" class="btn-gradient">
+                                <i class="fas fa-sync-alt"></i> Yenile
+                            </button>
+                            <button onclick="deleteAccount({{ account.id }}, '{{ account.username }}')" class="btn-danger-custom">
+                                <i class="fas fa-trash"></i> Sil
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        {% else %}
+            <div class="card-custom text-center">
+                <i class="fas fa-inbox" style="font-size: 3rem; color: #666; margin-bottom: 1rem;"></i>
+                <p style="color: #999; font-size: 1.1rem;">Henüz hiç hesap eklenmemiş.</p>
+                <button class="btn-gradient" data-bs-toggle="modal" data-bs-target="#addModal">
+                    <i class="fas fa-plus"></i> Hemen Ekle
+                </button>
+            </div>
+        {% endif %}
+    </div>
+
+    <!-- Add Account Modal (Otomatik) -->
+    <div class="modal fade" id="addModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title"><i class="fas fa-plus-circle"></i> Otomatik Hesap Ekle (Login)</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="addAccountForm">
+                        <div class="mb-3">
+                            <label class="form-label"><i class="fas fa-user"></i> Kullanıcı Adı</label>
+                            <input type="text" id="username" class="form-control" placeholder="Instagram kullanıcı adı" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label"><i class="fas fa-lock"></i> Şifre</label>
+                            <input type="password" id="password" class="form-control" placeholder="Şifre" required>
+                        </div>
+                        <button type="submit" class="btn-gradient w-100">
+                            <i class="fas fa-sign-in-alt"></i> Ekle ve Giriş Yap
+                        </button>
+                    </form>
+                    <div id="addStatus" class="mt-3 text-center"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Manual Add Modal -->
+    <div class="modal fade" id="manualModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title"><i class="fas fa-edit"></i> Manuel Hesap Ekle</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="manualAccountForm">
+                        <div class="mb-3">
+                            <label class="form-label"><i class="fas fa-user"></i> Kullanıcı Adı</label>
+                            <input type="text" id="manual_username" class="form-control" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label"><i class="fas fa-lock"></i> Şifre</label>
+                            <input type="password" id="manual_password" class="form-control" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label"><i class="fas fa-key"></i> Token (Bearer IGT:...)</label>
+                            <textarea id="manual_token" class="form-control" rows="3" required></textarea>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label"><i class="fas fa-mobile-alt"></i> Android ID</label>
+                            <input type="text" id="manual_android_id" class="form-control" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label"><i class="fas fa-laptop"></i> User Agent</label>
+                            <textarea id="manual_user_agent" class="form-control" rows="2" required></textarea>
+                        </div>
+                        <button type="submit" class="btn-gradient w-100">
+                            <i class="fas fa-save"></i> Manuel Ekle
+                        </button>
+                    </form>
+                    <div id="manualStatus" class="mt-3 text-center"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Account Modal -->
+    <div class="modal fade" id="editModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title"><i class="fas fa-edit"></i> Hesap Düzenle</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="editAccountForm">
+                        <input type="hidden" id="edit_account_id">
+                        <div class="mb-3">
+                            <label class="form-label"><i class="fas fa-user"></i> Kullanıcı Adı</label>
+                            <input type="text" id="edit_username" class="form-control" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label"><i class="fas fa-lock"></i> Şifre</label>
+                            <input type="password" id="edit_password" class="form-control" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label"><i class="fas fa-key"></i> Token</label>
+                            <textarea id="edit_token" class="form-control" rows="3" required></textarea>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label"><i class="fas fa-mobile-alt"></i> Android ID</label>
+                            <input type="text" id="edit_android_id" class="form-control" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label"><i class="fas fa-laptop"></i> User Agent</label>
+                            <textarea id="edit_user_agent" class="form-control" rows="2" required></textarea>
+                        </div>
+                        <button type="submit" class="btn-gradient w-100">
+                            <i class="fas fa-save"></i> Güncelle
+                        </button>
+                    </form>
+                    <div id="editStatus" class="mt-3 text-center"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        let accountsData = {{ accounts | tojson | safe }};
+
+        // Otomatik hesap ekleme
+        document.getElementById('addAccountForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            const statusDiv = document.getElementById('addStatus');
+            
+            statusDiv.innerHTML = '<p class="text-info"><i class="fas fa-spinner fa-spin"></i> Giriş yapılıyor...</p>';
+            
+            try {
+                const response = await fetch('/admin/token/add', {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({username, password})
+                });
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    statusDiv.innerHTML = '<p class="text-success"><i class="fas fa-check-circle"></i> ' + data.message + '</p>';
+                    setTimeout(() => location.reload(), 1500);
+                } else {
+                    statusDiv.innerHTML = '<p class="text-danger"><i class="fas fa-times-circle"></i> ' + data.error + '</p>';
+                }
+            } catch (error) {
+                statusDiv.innerHTML = '<p class="text-danger"><i class="fas fa-exclamation-triangle"></i> ' + error.message + '</p>';
+            }
+        });
+
+        // Manuel hesap ekleme
+        document.getElementById('manualAccountForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const username = document.getElementById('manual_username').value;
+            const password = document.getElementById('manual_password').value;
+            const token = document.getElementById('manual_token').value;
+            const android_id = document.getElementById('manual_android_id').value;
+            const user_agent = document.getElementById('manual_user_agent').value;
+            const statusDiv = document.getElementById('manualStatus');
+            
+            statusDiv.innerHTML = '<p class="text-info"><i class="fas fa-spinner fa-spin"></i> Ekleniyor...</p>';
+            
+            try {
+                const response = await fetch('/admin/token/add-manual', {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({username, password, token, android_id, user_agent})
+                });
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    statusDiv.innerHTML = '<p class="text-success"><i class="fas fa-check-circle"></i> ' + data.message + '</p>';
+                    setTimeout(() => location.reload(), 1500);
+                } else {
+                    statusDiv.innerHTML = '<p class="text-danger"><i class="fas fa-times-circle"></i> ' + data.error + '</p>';
+                }
+            } catch (error) {
+                statusDiv.innerHTML = '<p class="text-danger"><i class="fas fa-exclamation-triangle"></i> ' + error.message + '</p>';
+            }
+        });
+
+        // Hesap düzenleme
+        document.getElementById('editAccountForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const account_id = document.getElementById('edit_account_id').value;
+            const username = document.getElementById('edit_username').value;
+            const password = document.getElementById('edit_password').value;
+            const token = document.getElementById('edit_token').value;
+            const android_id = document.getElementById('edit_android_id').value;
+            const user_agent = document.getElementById('edit_user_agent').value;
+            const statusDiv = document.getElementById('editStatus');
+            
+            statusDiv.innerHTML = '<p class="text-info"><i class="fas fa-spinner fa-spin"></i> Güncelleniyor...</p>';
+            
+            try {
+                const response = await fetch(`/admin/token/update/${account_id}`, {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({username, password, token, android_id, user_agent})
+                });
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    statusDiv.innerHTML = '<p class="text-success"><i class="fas fa-check-circle"></i> ' + data.message + '</p>';
+                    setTimeout(() => location.reload(), 1500);
+                } else {
+                    statusDiv.innerHTML = '<p class="text-danger"><i class="fas fa-times-circle"></i> ' + data.error + '</p>';
+                }
+            } catch (error) {
+                statusDiv.innerHTML = '<p class="text-danger"><i class="fas fa-exclamation-triangle"></i> ' + error.message + '</p>';
+            }
+        });
+
+        function editAccount(accountId) {
+            const account = accountsData.find(acc => acc.id === accountId);
+            if (!account) {
+                alert('Hesap bulunamadı!');
+                return;
+            }
+            
+            document.getElementById('edit_account_id').value = account.id;
+            document.getElementById('edit_username').value = account.username;
+            document.getElementById('edit_password').value = account.password;
+            document.getElementById('edit_token').value = account.token || '';
+            document.getElementById('edit_android_id').value = account.android_id || '';
+            document.getElementById('edit_user_agent').value = account.user_agent || '';
+            
+            new bootstrap.Modal(document.getElementById('editModal')).show();
+        }
+
+        async function toggleActive(accountId) {
+            try {
+                const response = await fetch(`/admin/token/toggle/${accountId}`, {method: 'POST'});
+                const data = await response.json();
+                if (data.success) {
+                    location.reload();
+                } else {
+                    alert('Hata: ' + data.error);
+                }
+            } catch (error) {
+                alert('Hata: ' + error.message);
+            }
+        }
+
+        async function validateToken(accountId) {
+            const btn = event.target;
+            const originalHTML = btn.innerHTML;
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Kontrol ediliyor...';
+            
+            try {
+                const response = await fetch(`/admin/token/validate/${accountId}`, {method: 'POST'});
+                const data = await response.json();
+                
+                if (data.success) {
+                    alert(data.is_valid ? '✓ Token geçerli!' : '✗ Token geçersiz!');
+                    location.reload();
+                } else {
+                    alert('Hata: ' + data.error);
+                }
+            } catch (error) {
+                alert('Hata: ' + error.message);
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = originalHTML;
+            }
+        }
+
+        async function refreshToken(accountId) {
+            if (!confirm('Token yenilenecek. Devam edilsin mi?')) return;
+            
+            const btn = event.target;
+            const originalHTML = btn.innerHTML;
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Yenileniyor...';
+            
+            try {
+                const response = await fetch(`/admin/token/refresh/${accountId}`, {method: 'POST'});
+                const data = await response.json();
+                
+                if (data.success) {
+                    alert('✓ Token yenilendi!');
+                    location.reload();
+                } else {
+                    alert('✗ Hata: ' + data.error);
+                }
+            } catch (error) {
+                alert('Hata: ' + error.message);
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = originalHTML;
+            }
+        }
+
+        async function deleteAccount(accountId, username) {
+            if (!confirm(`"${username}" hesabı silinecek. Emin misiniz?`)) return;
+            
+            try {
+                const response = await fetch(`/admin/token/delete/${accountId}`, {method: 'POST'});
+                const data = await response.json();
+                
+                if (data.success) {
+                    alert('✓ Hesap silindi!');
+                    location.reload();
+                } else {
+                    alert('Hata: ' + data.error);
+                }
+            } catch (error) {
+                alert('Hata: ' + error.message);
+            }
+        }
+    </script>
+</body>
+</html>
